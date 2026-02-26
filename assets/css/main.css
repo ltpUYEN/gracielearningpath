@@ -1,6 +1,41 @@
 @import url("https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,600,600italic,700");
 @import url("fontawesome-all.min.css");
 
+#version-bubble {
+    position: fixed;
+    bottom: 35px;
+    right: 30px;
+    z-index: 99999;
+    padding: 14px 20px;
+    border-radius: 20px;
+    font-size: 24px;
+    color: #ff014d;
+    max-width: 360px;
+    line-height: 1.8;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 182, 193, 0.55);
+    box-shadow: 0 8px 32px rgba(231, 84, 128, 0.15), 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+#version-bubble a {
+    color: #f54387;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+#version-bubble a:hover {
+    color: #ff0077;
+}
+
+@keyframes bubbleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-5px); }
+}
+
 * {
 	margin: 0;
 	padding: 0;
@@ -289,18 +324,19 @@ h1 {
     position: fixed;
     width: 100vw;
     height: 100vh;
+    min-height: 100vh;
 
     background: black;
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: opacity 1s ease-in-out;
+    transition: opacity 0.51s ease-in-out;
 }
 
 #intro.active ~ #nav {
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+    transition: opacity 0.3s ease, visibility 0s linear 0.5s;
 }
 
 /* Show nav when intro is not active */
